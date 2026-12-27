@@ -161,13 +161,21 @@ All data is stored locally on your laptop in a single SQLite file named `nemo.db
 **How does matching work?** When you view an unreturned item, Nemo compares it against unreturned items of the opposite type (lost vs. found) in the same category. It gives 2 points for each shared word in the title and description (ignoring common words like "the", "a", or "my") and 1 extra point if the location is the same. Items scoring at least 3 points are shown under **Possible matches**, up to 3 items.
 
 ## Screenshots
+
 [screenshots/home1.png]
+
 [screenshots/claim1.png]
+
 [screenshots/claim2.png]
+
 [screenshots/report1.png]
+
 [screenshots/item1.png]
+
 [screenshots/report2.png]
+
 [screenshots/export.png]
+
 
 ## License
 
