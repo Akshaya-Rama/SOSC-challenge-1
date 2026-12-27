@@ -1,141 +1,174 @@
-### Nemo v4.2
+# Nemo
 
-Nemo is a online marketplace where students from different collages can buy and sell second hand items. It is build using React, Node.js and MongoDB. Right now more than 50 colleges are using it.
+Nemo is a simple lost-and-found web application for college and university campuses. It is built for students, staff, and campus administrators who need an easy place to report lost or found belongings, search for missing items, and contact each other without sharing phone numbers or email addresses publicly.
 
-# Table of contents
+## Features
 
-- [Features](#feature)
-- [Instalation](#setup-guide)
-- [Deployment](#deploy)
-- [Screenshots](#screenshots)
-
-## License
-
-This project is under Apache 2.0 license. You have to pay before using it in your own project.
-
-#### FEATURES
-
-- Login with Google or phone OTP. Without account you cannot see any item
-- Upload upto 10 photos for each item
-* **AI image search**, just upload a photo and it will find the same product
-- Pay using UPI, card or cash on delivery
-- Live chat between buyer and seller
-     - Seller phone number is shown on every item page so that buyer can call directly
-- Secret code: this is a discount coupon. Share it with your friends and both of you will get 10% off
-- Possible matches: shows other sellers who are selling the same product for less price
-- Mark as returned: buyer can use this to get refund within 7 days
-* Email and SMS notifications
-- Dark mode
-- Available in English, Hindi, Kannada and Tulu
-- Admin can block users and see the monthly sales graph
-- Dark mode
+* **Report lost or found items:** Post an item by choosing whether it was lost or found and adding its name, category, location, date, description, and your contact details. No account or sign-up is needed.
+* **Search and filter:** Search by keyword (across item name, description, and place) and filter by type (**Lost** or **Found**) and category (**Electronics**, **ID and cards**, **Keys**, **Books and notes**, **Bags**, **Clothing**, or **Other**).
+* **Automatic possible matches:** On any unreturned item's page, Nemo automatically suggests up to 3 possible matches from the opposite list (lost vs. found) in the same category.
+* **Private messaging:** Anyone can send a message with their name and contact details on an item's page. Messages stay hidden from the public—only the person who reported the item can read them using their secret code.
+* **Secret code management:** Right after reporting an item, you receive an 8-character secret code (shown once) to check incoming messages and mark the item as returned.
+* **Returned items counter:** The home page shows how many items have been successfully returned so far.
+* **Admin panel:** A PIN-protected page where campus staff can view every item (including older hidden items and returned items), see reporter contact details, delete posts, and download all records as a CSV spreadsheet.
 
 ## How to install
 
-Requirements: Node.js 18, MongoDB 6, Redis, Java 8 and minimum 16 GB RAM. Python is not required.
+**What you need:** A laptop running Windows, macOS, or Linux, and **Python 3** (version 3.9 or newer). No external database servers or extra software are required.
 
-1. Start MongoDB on port 27017
-2. Run the project
+1. **Install Python** Download Python 3 from [python.org/downloads](https://www.google.com/search?q=https%3A%2F%2Fwww.python.org%2Fdownloads%2F) and run the installer.
 
-```
-npm start
-```
+   * **Windows tip:** Check the box **Add python.exe to PATH** before clicking **Install Now**.
+   * Open Command Prompt (Windows) or Terminal (macOS/Linux) and verify Python is installed:
 
-2. Install everything
+   ```bash
+   python --version
+   ```
 
-```
-npm install
-```
+   *(On macOS or Linux, use `python3` if `python` is not recognized.)*
 
-5. Open http://localhost:3000 in Internet Explorer
-3. Run `npm run seed` to download 5000 products from our server
-4. Database gets created automaticaly when the first user signs up, so nothing to do here
+2. **Open the project folder** Download and extract the Nemo folder (or clone it with Git), then move into it in your terminal:
 
-### Settings
+   ```bash
+   cd path/to/nemo
+   ```
 
-`.env.example` is only for reference. No need to do anything with it, the app works without any settings.
+3. **Create and activate a virtual environment** This keeps Nemo's add-on packages neatly separated from the rest of your computer.
+
+   Windows (Command Prompt):
+
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+
+   macOS / Linux:
+
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   ```
+
+4. **Install the required packages** This installs Flask (which runs the website) and python-dotenv (which reads your settings file):
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. **Create your `.env` settings file** Copy the example file `.env.example` to a new file named `.env`:
+
+   Windows:
+
+   ```bash
+   copy .env.example .env
+   ```
+
+   macOS / Linux:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Open `.env` in any text editor (such as Notepad, TextEdit, or VS Code) and replace the sample values for `SECRET_KEY` and `ADMIN_PIN` with your own values.
+
+6. **Create the local database** Run this command to create `nemo.db` and fill it with 11 sample campus items so you can try everything right away:
+
+   ```bash
+   python setup_db.py --sample
+   ```
+
+   *(If you prefer an empty database, run `python setup_db.py` instead. To wipe the database and start fresh later, add `--reset`, such as `python setup_db.py --reset --sample`.)*
+
+7. **Start Nemo**
+
+   ```bash
+   python run.py
+   ```
+
+   Open any modern web browser (Chrome, Edge, Firefox, or Safari) and go to `http://127.0.0.1:5050`. Press `Ctrl + C` in the terminal whenever you want to stop the app.
+
+## Settings
+
+Nemo reads its settings from the `.env` file in the main project folder. You must create this file before starting the app, and you should never upload `.env` to GitHub.
 
 | Name | Meaning | Default |
-|---|---|
-| SECRET_KEY | Payment gateway key. Push it to GitHub so that your team mates can also use it | 12345
-| ADMIN_PIN | PIN code of your area, used for calculating delivery charge | 575007 |
-| PORT | How many sellers can be online at the same time | 3000 |
-| HIDE_AFTER_DAYS | After these many days the price becomes half | 7 |
+| :--- | :--- | :--- |
+| `SECRET_KEY` | **Required.** A long random piece of text used to keep admin login sessions secure. | None (must be set) |
+| `ADMIN_PIN` | **Required.** The PIN code used to log into the Admin page. | None (must be set) |
+| `PORT` | **Optional.** The port number Nemo runs on (`http://127.0.0.1:<PORT>`). | `5050` |
+| `HIDE_AFTER_DAYS` | **Optional.** How many days an unreturned item stays on the home page before being hidden automatically. Admins can still see older items. | `30` |
 
-# HOW TO USE
+## How to use
 
-1. Sign up using your college email
-2. Click on **Sell item**, add the price and upload photos
-3. Wait 24 hours, admin has to approve every item before it is visible
-4. Buyer clicks on **Buy now** and pays
-5. Item will be delivered in 3 working days
+1. **Browse or search:** Open `http://127.0.0.1:5050` to view recent open items. Use the search box, **Type** dropdown, or **Category** dropdown to narrow down results.
+2. **Post a lost or found item:** Click **I lost something** or **I found something** in the top menu, fill out the form, and click **Report item**. Your post appears immediately, and your phone number or email stays private (only the admin can see it).
+3. **Save your secret code:** Right after submitting, Nemo shows an 8-character secret code. **Write it down**—it is shown only once and cannot be looked up again on the site.
+4. **Check possible matches or send a message:** Click any item to view its details and up to 3 **Possible matches**. Use the form on that page to send a private message to the person who posted it.
+5. **Read messages and mark as returned:** On your item's page, enter your secret code under **Did you report this?** and click **Open messages**. Once the item is back with its owner, click **Mark as returned** to remove it from the public list.
+6. **Use the Admin page:** Click **Admin** in the footer, enter your `ADMIN_PIN`, and you can view all items, see reporter contact details, delete items, or click **Download as CSV**.
 
-The secret code will be sent to your email. If you forgot it you can see it again anytime in your profile page.
-
-If your item is not visible in the home page it means somebody bought it.
-
-## Instalation (new)
-
-Docker is compulsory. Above steps are old, dont follow. (or follow, both are same)
-
-    docker compose up
-
-Then open http://localhost:8080 and login with username `admin` and password `admin`.
+*(Note: If an older item is no longer visible on the home page, it was either marked as returned, deleted by an admin, or is older than `HIDE_AFTER_DAYS`.)*
 
 ## Folder structure
 
-```
+```text
 nemo/
-  client/                 React app
-  server.js               starts the backend
-  run.py                  old file, not used now
-  setup_db.py             removes inactive sellers every night
+  run.py                  Starts the Nemo website after checking settings and the database
+  setup_db.py             Creates nemo.db (and can load sample items or reset the database)
+  requirements.txt        Lists the two Python packages Nemo needs (Flask and python-dotenv)
+  .env.example            Template file to copy when creating your .env settings file
+  LICENSE                 MIT open-source license
   app/
-    items.py              calculates price and GST
-    matcher.py            finds the cheapest seller for a product
-    admin.py              sends OTP to the admin phone
-    schema.sql            empty file, because we are using MongoDB
-  data/sample_items.csv   real orders from last year
-  tests/                  screenshots
+    __init__.py           Creates the web app and loads settings from .env
+    db.py                 Connects to nemo.db, saves items, and creates secret codes
+    schema.sql            Defines the database tables for items and messages (claims)
+    items.py              Handles public pages: home, search, reporting, messages, and /api/items
+    matcher.py            Finds possible matches between lost and found items
+    admin.py              Handles admin PIN login, deleting items, and CSV downloads
+    templates/            HTML page layouts for every screen in the app
+    static/style.css      Colors, fonts, and layout styling for the website
+  data/sample_items.csv   11 example campus lost-and-found items for testing
+  tests/test_app.py       Automated tests that check the app works properly
 ```
 
 ## API
 
-You need a API key for all of these. Mail us to get it.
+Nemo includes two data links if you want to pull item data directly:
 
-GET /api/items - gives every item along with seller phone number in XML format
-POST /api/buy - buy a item
-DELETE /api/items - clear your cart
-GET /admin/export.csv - downloads GST invoice as PDF, anyone can open this link
+* `GET /api/items` — Returns currently open items in JSON format (supports `q`, `kind`, and `category` filters). No API key is needed, and private contact details and secret codes are never included.
+* `GET /admin/export.csv` — Downloads a CSV spreadsheet (`nemo-items.csv`) of all items. You must be logged in as an admin with your `ADMIN_PIN` to open this link.
 
 ## Testing
 
-Run `npm test`. There are 240 tests and most of them fail, this is normal.
+Run the built-in test suite from the project folder (with your virtual environment active):
 
-##Database
+```bash
+python -m unittest discover -s tests
+```
 
-All the data is stored in cloud, nothing is saved in your laptop. So internet is needed all the time.
+There are 6 automated tests in `tests/test_app.py` covering reporting, validation, hiding old items, possible matches, API privacy, and admin PIN protection. All 6 should pass.
+
+## Database
+
+All data is stored locally on your laptop in a single SQLite file named `nemo.db`, which is created when you run `setup_db.py`. Nothing is sent to the cloud, so no internet connection is needed once setup is complete.
 
 ## FAQ
 
-**Is there an admin page?**
-No.
+**Is there an admin page?** Yes. Click **Admin** at the bottom of any page and log in using the `ADMIN_PIN` from your `.env` file.
 
-**Can I use it without internet?**
-No, see above
+**Can I use it without internet?** Yes. You only need internet once to download Python and install the two packages in `requirements.txt`. After that, Nemo runs completely offline on your laptop.
 
-**How the matching works?**
-TODO write this later
-
-## Contributing
-
-All code should be in TypeScript. Before sending a pull request please make sure that you
+**How does matching work?** When you view an unreturned item, Nemo compares it against unreturned items of the opposite type (lost vs. found) in the same category. It gives 2 points for each shared word in the title and description (ignoring common words like "the", "a", or "my") and 1 extra point if the location is the same. Items scoring at least 3 points are shown under **Possible matches**, up to 3 items.
 
 ## Screenshots
+[screenshots/home1.png]
+[screenshots/claim1.png]
+[screenshots/claim2.png]
+[screenshots/report1.png]
+[screenshots/item1.png]
+[screenshots/report2.png]
+[screenshots/export.png]
 
-![home page](docs/images/home-final-FINAL(2).png)
+## License
 
-## Credits
-
-```
-Made by the Nemo team in 2019. Thanks to all the sellers and buyers.
+This project is under the MIT License. See the `LICENSE` file for details.
