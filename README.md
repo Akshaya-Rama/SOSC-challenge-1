@@ -152,6 +152,14 @@ There are 6 automated tests in `tests/test_app.py` covering reporting, validatio
 
 All data is stored locally on your laptop in a single SQLite file named `nemo.db`, which is created when you run `setup_db.py`. Nothing is sent to the cloud, so no internet connection is needed once setup is complete.
 
+## FAQ
+
+**Is there an admin page?** Yes. Click **Admin** at the bottom of any page and log in using the `ADMIN_PIN` from your `.env` file.
+
+**Can I use it without internet?** Yes. You only need internet once to download Python and install the two packages in `requirements.txt`. After that, Nemo runs completely offline on your laptop.
+
+**How does matching work?** When you view an unreturned item, Nemo compares it against unreturned items of the opposite type (lost vs. found) in the same category. It gives 2 points for each shared word in the title and description (ignoring common words like "the", "a", or "my") and 1 extra point if the location is the same. Items scoring at least 3 points are shown under **Possible matches**, up to 3 items.
+
 ## Screenshots
 
 <img src="screenshots/home1.png" alt="Nemo home page" />
