@@ -162,19 +162,19 @@ All data is stored locally on your laptop in a single SQLite file named `nemo.db
 
 ## Screenshots
 
-[screenshots/home1.png]
+<img src="screenshots/home1.png" alt="Nemo home page" />
 
-[screenshots/claim1.png]
+<img src="screenshots/claim1.png" alt="Claiming an item" />
 
-[screenshots/claim2.png]
+<img src="screenshots/claim2.png" alt="Viewing messages" />
 
-[screenshots/report1.png]
+<img src="screenshots/report1.png" alt="Reporting an item" />
 
-[screenshots/item1.png]
+<img src="screenshots/item1.png" alt="Item details" />
 
-[screenshots/report2.png]
+<img src="screenshots/report2.png" alt="Report confirmation" />
 
-[screenshots/export.png]
+<img src="screenshots/export.png" alt="Admin export" />
 
 
 ## License
